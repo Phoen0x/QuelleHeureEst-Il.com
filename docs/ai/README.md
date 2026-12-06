@@ -1,5 +1,19 @@
 # IA — relais et protocole de développement
 
+## Délégation ChatGPT et Codex
+
+La décision du 27 novembre 2026 rend la délégation proactive et compensatoire obligatoire pour les missions ChatGPT et Codex. ChatGPT privilégie Codex pour l'exécution technique et lui confie les contrôles pertinents qu'il ne peut effectuer lorsque Codex peut disposer d'un accès autorisé. ChatGPT conserve le pilotage, la recherche préalable, l'analyse, la documentation de pilotage et la revue indépendante. Voir le [contrat](WORKING_CONTRACT.md#délégation-chatgpt-et-codex) et le [protocole de reprise](STARTUP_CHATGPT_CODEX_PHOEN0X.md).
+
+Au relevé du 6 décembre 2026, `AGENTS.md`, le contrat, le registre et le journal ont été vérifiés sur `main`. Les mentions d'absence ci-dessous correspondent aux relevés historiques. Vérifier le SHA courant et la présence de cette décision au début de la prochaine mission.
+
+## ChatGPT and Codex delegation
+
+The 27 November 2026 decision requires proactive and compensatory delegation for ChatGPT and Codex missions. ChatGPT prioritizes Codex for technical execution and assigns relevant checks it cannot carry out when Codex may have authorized access. ChatGPT retains oversight, prior research, analysis, planning documentation, and independent review. See the [working contract](WORKING_CONTRACT.md#délégation-chatgpt-et-codex) and [startup protocol](STARTUP_CHATGPT_CODEX_PHOEN0X.md).
+
+On 6 December 2026, `AGENTS.md`, the contract, the decision register, and the engineering log were verified on `main`. Earlier references to missing files describe historical snapshots. Verify the current SHA and the presence of this decision when starting the next mission.
+
+## Repères de reprise / Handoff references
+
 **Point d'entrée canonique — décisions et invariants :** [REGISTRE_DECISIONS_ET_INVARIANTS.md](REGISTRE_DECISIONS_ET_INVARIANTS.md). Consulter à chaque reprise avant toute recommandation sur PR, CI, règles GitHub, approbation, bypass ou bots, puis vérifier les sources et SHA courants. Le registre n'autorise aucune fusion ni assouplissement de protection. **Tant que sa PR reste ouverte, le registre n'est pas sur `main`.**
 
 **Canonical decision and invariant index:** [REGISTRE_DECISIONS_ET_INVARIANTS.md](REGISTRE_DECISIONS_ET_INVARIANTS.md). Read it when resuming work, then verify current evidence and GitHub state. It does not authorize merges, bypasses or weakened protections. **Until the PR is merged, this register is not available on `main`.**

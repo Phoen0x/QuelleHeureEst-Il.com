@@ -9,6 +9,8 @@
 3. Pour **chaque dépôt**, consulter sa **page de projet GitHub** (présentation, description et statut), **lire son README principal et tout README de présentation** (notamment `.github/README.md` lorsqu'il existe), relever la licence applicable, la branche par défaut et le lien vers le code. Consulter les pages de présentation liées depuis ces README.
 4. Pour le dépôt ciblé, consulter aussi `AGENTS.md`, les consignes applicables, `LICENSE`, `SECURITY.md` et, pour QuelleHeureEst-Il.com, `docs/ai/WORKING_CONTRACT.md`, `docs/ai/README.md`, `docs/ai/KNOWLEDGE_PRIVACY_POLICY.md`, la roadmap et le backlog, puis les relais et PR pertinents.
 
+5. Pour cadrer une mission ChatGPT et Codex, appliquer les [obligations de délégation](WORKING_CONTRACT.md#délégation-chatgpt-et-codex). ChatGPT prévoit Codex comme exécutant prioritaire des travaux techniques et inscrit les opérations pertinentes rendues indisponibles par ses propres accès ou outils, lorsque Codex peut disposer d'un accès autorisé. Vérifier les sources, les permissions et le SHA avant délégation. Lors du relais, signaler les preuves manquantes et l'état de la revue indépendante par ChatGPT.
+
 **Ne jamais dire « tout lu » si des documents n'ont été vus que partiellement.** Signaler les absences et limites d'accès.
 
 ## Niveau 2 — Analyse approfondie à la demande

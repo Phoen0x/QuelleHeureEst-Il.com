@@ -27,6 +27,8 @@ Cette règle s'applique à ChatGPT, Codex, sous-agents et agents futurs. Elle pr
 
 **Règle de minimisation :** lorsqu'une consigne fonctionne sans référence personnelle, supprimer cette référence avant publication. En cas d'incertitude, ne pas publier l'information ; signaler seulement qu'un élément privé a été écarté, sans le paraphraser.
 
+Lors d'une récupération de preuves déléguée à Codex, conserver les octets bruts privés et leurs manifestes individuels dans un espace privé autorisé. Communiquer les références d'accès privées par un canal autorisé. Dans les documents publics, publier seulement le statut, la provenance technique et les résultats expurgés. Exclure les URL et identifiants privés des commits, descriptions de PR, commentaires et rapports publics.
+
 ## Procédure de consolidation des conversations et des PR
 
 1. Pour **chaque conversation Codex**, demander à l'agent qui dispose encore du contexte de dresser le relevé des règles/décisions/essais utiles non encore dans Git, de les comparer au dépôt et de déposer un relais expurgé. La première conversation auditée ne prouve rien sur une seconde conversation.

@@ -8,6 +8,14 @@
 - **GitHub et sa CI** sont la source de vérité pour les fichiers versionnés, les SHA, les PR, les checks et journaux. Un résultat sans preuve doit être qualifié comme tel.
 - **Autres IA et sous-agents** : lecture/revue indépendante par défaut. Au plus un agent écrivain par branche/périmètre à un instant donné ; pas de modifications parallèles du même verrou ou fichier.
 
+### Délégation ChatGPT et Codex
+
+Décision validée le 27 novembre 2026 pour les missions ChatGPT et Codex.
+
+- **Délégation proactive.** ChatGPT privilégie Codex comme exécutant des travaux techniques qui relèvent de son rôle, y compris lorsque ChatGPT pourrait les effectuer lui-même. Le mandat couvre notamment les vérifications locales, les modifications de code, les tests, les builds, les opérations Git et la récupération de preuves, selon le périmètre autorisé.
+- **Délégation compensatoire.** ChatGPT inclut dans le mandat Codex toute opération pertinente bloquée par ses propres accès, capacités, outils ou preuves indisponibles lorsque Codex peut disposer d'un accès autorisé. Pour chaque opération, préciser le blocage, le point de départ exact, la preuve attendue et les conditions d'arrêt. Si Codex est également bloqué, il indique la cause observée et la preuve qui reste à obtenir en respectant les permissions existantes.
+- **Responsabilités de ChatGPT.** ChatGPT conserve le pilotage, la recherche préalable, l'analyse, la documentation de pilotage et la revue indépendante. Les résultats d'exécution de Codex alimentent la revue. L'appréciation indépendante s'appuie sur les preuves accessibles au SHA livré et indique les vérifications qui restent en suspens. L'utilisatrice conserve ses décisions, dont toute autorisation de fusion.
+
 ## 2. Contraintes non négociables
 
 1. Préserver toutes les dépendances directes, transitives, optionnelles et natives, y compris les variantes de plateforme/Android, leurs versions et leurs représentations dans les lockfiles. Toute différence doit être justifiée et revue ; **ne pas supprimer automatiquement**.
@@ -105,6 +113,8 @@ Le mini-bilan final comporte :
 - L'orchestrateur fournit **spontanément le prochain mini-compte rendu** : résultat, incertitudes et prochaine action. Il ne doit pas attendre que l'utilisatrice demande si l'agent a terminé.
 - Lorsqu'il faut déléguer une mission à Codex, fournir immédiatement **un prompt prêt à copier**, en français, avec une mission unique, les liens GitHub, les SHA et la branche de départ, le périmètre autorisé, les interdictions, les critères, les preuves et le relais attendu. Le prompt renvoie aux documents disponibles plutôt que d'imposer un transfert manuel de contexte.
 - Ne pas cumuler plusieurs demandes, menus de prochaines tâches ou validations humaines dans le même passage de relais. La prochaine mission reste distincte de la revue de la PR livrée.
+
+- Dans le prompt prêt à copier, rendre explicites les travaux d'exécution et les contrôles à reprendre selon les [obligations de délégation](#délégation-chatgpt-et-codex). Au retour, relever les contrôles réellement exécutés, les preuves accessibles pour la revue indépendante et les limites qui subsistent.
 
 ## 14. Mémoire durable, vie privée et audit de complétude
 
