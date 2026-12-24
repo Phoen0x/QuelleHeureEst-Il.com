@@ -20,7 +20,26 @@ HISTORY = 'docs/history/rustix-20261119'
 PINS = {'docs/history/rustix-20261119/PORT.json': 'c07d25e0c2d5b599b7c523e2983f35bdd1501b0fe3125b140125670be39fc9e7', 'docs/history/rustix-20261119/TRANSFORMATIONS.json': '8a48bfd42cd612e8905d436bc79c276520ce897aabfbc0ace50bba4e176216b4', 'docs/history/rustix-20261119/SOURCES.json': 'cc73ba2a2cfc821cb786257aad53061c4b69727b7f12f1c18652912e360a3b1b', 'docs/history/rustix-20261119/graph-before.json': 'e8ce7233a41c735c830aeb06d952095d74b638bade4bfc4d1d0859794ec5d0e6', 'docs/history/rustix-20261119/graph-all-before.json': '1a66e38cc2889d4026886831d509005eef02bd621d8a0ea95662edd5c7033aea'}
 WRAPPER_TEMPLATE = "// FR// Authentifier la nouvelle garde avant de rejouer la conservation historique.\n// EN// Authenticate the new guard before replaying historical preservation.\nconst { execFileSync } = require('node:child_process');\nconst fs = require('node:fs');\nconst path = require('node:path');\nconst crypto = require('node:crypto');\nconst guard = path.resolve(__dirname, '../../../Scripts/check-rustix-rustsec.py');\nif (crypto.createHash('sha256').update(fs.readFileSync(guard)).digest('hex') !== 'GUARD_SHA256') {\n  throw new Error('AssertionError: Rustix guard bytes changed');\n}\nexecFileSync('python3', [guard], { stdio: 'inherit', timeout: 600000 });\n"
 SQLITE_TAIL = "if __name__ == '__main__':\n    main()\n"
-SQLITE_DISPATCH = "if __name__ == '__main__':\n    # FR// Appliquer aussi la garde rustix lors d'un lancement direct historique.\n    # EN// Apply the rustix guard to direct historical entry-point invocations too.\n    import runpy\n    runpy.run_path(str(ROOT / 'Scripts/check-rustix-rustsec.py'), run_name='__main__')\n"
+SQLITE_DISPATCH = """def dispatch_rustix():
+    # FR// Appliquer aussi la garde rustix lors d'un lancement direct historique.
+    # EN// Apply the rustix guard to direct historical entry-point invocations too.
+    guard = 'Scripts/check-rustix-rustsec.py'
+    source = read(guard)
+    if sha(source) != 'GUARD_SHA256':
+        raise AssertionError('Rustix guard bytes changed')
+
+    # FR// Compiler les octets vérifiés sans relire le fichier.
+    # EN// Compile the verified bytes without reopening the file.
+    filename = str(ROOT / guard)
+    exec(compile(source, filename, 'exec'), {
+        '__name__': '__main__', '__file__': filename, '__package__': '',
+        '__spec__': None, '__cached__': None, '__loader__': None,
+    })
+
+
+if __name__ == '__main__':
+    dispatch_rustix()
+"""
 
 
 def read(name):
@@ -73,12 +92,17 @@ def main():
     assert old.tree_identity(port['initial_files']) == '2f68d4d412c3aeeed86917c2dbc29e3feb43e535'
     prior = read(f'{HISTORY}/Scripts/check-sqlite-rustsec.py')
     assert prior.endswith(SQLITE_TAIL.encode())
-    assert read('Scripts/check-sqlite-rustsec.py') == prior[:-len(SQLITE_TAIL)] + SQLITE_DISPATCH.encode(), 'Historical guard dispatcher changed'
     own_hash = sha(read('Scripts/check-rustix-rustsec.py'))
+    dispatch = SQLITE_DISPATCH.replace('GUARD_SHA256', own_hash).encode()
+    assert read('Scripts/check-sqlite-rustsec.py') == prior[:-len(SQLITE_TAIL)] + dispatch, 'Historical guard dispatcher changed'
     assert read('docs/validation/rust-178/check-ported-graph.cjs') == WRAPPER_TEMPLATE.replace('GUARD_SHA256', own_hash).encode(), 'Rustix guard entry point changed'
     listed = set(filter(None, (git('ls-files', '-z') + git('ls-files', '--others', '--exclude-standard', '-z')).decode().split('\0')))
-    assert listed == set(port['initial_files']) | set(port['added']), 'Unexpected/missing deliverables'
-    for name in port['added']:
+    r200_deliverables = {
+        'tests/dependency_updates/test_r200_dispatch.py',
+        'docs/reports/r200-01-defensive-dispatch.md',
+    }
+    assert listed == set(port['initial_files']) | set(port['added']) | r200_deliverables, 'Unexpected/missing deliverables'
+    for name in set(port['added']) | r200_deliverables:
         read(name)
     change = json.loads(read(f'{HISTORY}/TRANSFORMATIONS.json'))
     before = read(f'{HISTORY}/Cargo.lock')

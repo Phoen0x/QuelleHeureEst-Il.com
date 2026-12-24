@@ -68,3 +68,29 @@ test('Rustix guard normal AST and runtime docstring',()=>{
  const env={...process.env,PYTHONDONTWRITEBYTECODE:'1'};delete env.PYTHONOPTIMIZE;
  const p=spawnSync('python3',['-c',code],{cwd:root,env,encoding:'utf8',timeout:10000});assert.equal(p.status,0,p.stderr);
 });
+
+// FR// Vérifier les refus R200-01 avec des doublures sans exécuter de contrôleur.
+// EN// Verify R200-01 rejections with test doubles without executing any controller.
+test('R200-01 Python rejects unauthenticated bytes before compiling', () => {
+  const result = spawnSync('python3', ['tests/dependency_updates/test_r200_dispatch.py', '-v'], {
+    cwd: root, encoding: 'utf8', timeout: 10000,
+  });
+  assert.equal(result.error, undefined);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+test('R200-01 Node rejects unauthenticated bytes before launching a child', () => {
+  const vm = require('node:vm');
+  const wrapper = path.join(root, 'docs/validation/rust-178/check-ported-graph.cjs');
+  const launch = test.mock.fn();
+  const fakeRead = test.mock.fn(() => Buffer.from([0, 255]));
+  assert.throws(() => vm.runInNewContext(fs.readFileSync(wrapper, 'utf8'), {
+    __dirname: path.dirname(wrapper),
+    require(name) {
+      if (name === 'node:child_process') return { execFileSync: launch };
+      if (name === 'node:fs') return { readFileSync: fakeRead };
+      return require(name);
+    },
+  }), /Rustix guard bytes changed/);
+  assert.equal(fakeRead.mock.callCount(), 1);
+  assert.equal(launch.mock.callCount(), 0);
+});
