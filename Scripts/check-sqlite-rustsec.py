@@ -201,8 +201,22 @@ def main():
                       'lockBefore': 504, 'lockAfter': 501, 'historical': historical}))
 
 
-if __name__ == '__main__':
+def dispatch_rustix():
     # FR// Appliquer aussi la garde rustix lors d'un lancement direct historique.
     # EN// Apply the rustix guard to direct historical entry-point invocations too.
-    import runpy
-    runpy.run_path(str(ROOT / 'Scripts/check-rustix-rustsec.py'), run_name='__main__')
+    guard = 'Scripts/check-rustix-rustsec.py'
+    source = read(guard)
+    if sha(source) != 'baa9e28525358b3900ff95b0d7adb2511ccb1c00056530254569c7b7b7f8750d':
+        raise AssertionError('Rustix guard bytes changed')
+
+    # FR// Compiler les octets vérifiés sans relire le fichier.
+    # EN// Compile the verified bytes without reopening the file.
+    filename = str(ROOT / guard)
+    exec(compile(source, filename, 'exec'), {
+        '__name__': '__main__', '__file__': filename, '__package__': '',
+        '__spec__': None, '__cached__': None, '__loader__': None,
+    })
+
+
+if __name__ == '__main__':
+    dispatch_rustix()
